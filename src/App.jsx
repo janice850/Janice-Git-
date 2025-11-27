@@ -3,6 +3,10 @@ import { supabase } from "./supabase-client";
 import "./App.css";
 
 export default function App() {
+
+  const tableName = import.meta.env.VITE_TABLE_NAME
+  
+
   const [tasks, setTasks] = useState([]);
   const [newTask, setNewTask] = useState({ title: "", description: "" });
   const [newDescription, setNewDescription] = useState("");
@@ -97,7 +101,7 @@ export default function App() {
   // --- READ TASKS ---
   const fetchTasks = async () => {
     const { data, error } = await supabase
-      .from("tasks")
+      .from(tableName)
       .select("*")
       .order("id", { ascending: false });
 
@@ -108,7 +112,7 @@ export default function App() {
   // --- UPDATE TASK ---
   const updateTask = async (id) => {
     const { error } = await supabase
-      .from("tasks")
+      .from(tableName)
       .update({ description: newDescription })
       .eq("id", id);
 
